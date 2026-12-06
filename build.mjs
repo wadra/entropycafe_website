@@ -12,6 +12,7 @@ const CHANNEL = path.join(STUDIO, "channels", "entropy-cafe");
 const VIDEOS = path.join(CHANNEL, "videos"), BRAND = path.join(CHANNEL, "branding");
 const YT = "https://www.youtube.com/@entropycafe", IG = "https://www.instagram.com/entropy.cafe.science/", TT = "https://www.tiktok.com/@entropycafe";
 const BOOK = "https://www.amazon.com/dp/B0HLD6KB7K";
+const BOOK2 = "https://www.amazon.com/dp/B0HTWMH9Q2", BOOK2_PAPER = "https://www.amazon.com/dp/B0HTY946CH";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function shrink(src, dest, width, crop = "") {
@@ -32,6 +33,7 @@ const longs = published.filter(isLong);
 for (const d of ["thumbs", "img"]) fs.mkdirSync(path.join(SITE, d), { recursive: true });
 for (const v of published) shrink(path.join(VIDEOS, v.folder, "output", "thumbnail.png"), path.join(SITE, "thumbs", `${v.youtubeId}.jpg`), 640);
 shrink(path.join(STUDIO, "books", "01-growing-up-with-ai", "pages", "cover-front.jpg"), path.join(SITE, "img", "book-growing-up-with-ai.jpg"), 640);
+shrink(path.join(STUDIO, "books", "02-365-cups-of-curiosity", "pages", "cover-front.jpg"), path.join(SITE, "img", "book-365-cups.jpg"), 640);
 shrink(path.join(BRAND, "entropy-cafe-banner.png"), path.join(SITE, "img", "banner.jpg"), 1400, "crop=1760:860:480:290,"); // the banner's centre, where the artwork is
 shrink(path.join(BRAND, "whatsapp", "business-card-1080.png"), path.join(SITE, "img", "card.jpg"), 720);
 shrink(path.join(BRAND, "entropy-cafe-logo.png"), path.join(SITE, "logo.png"), 320);
@@ -216,7 +218,17 @@ const home = `
       <p>A warm, honest picture book that gives children a friendly first look at what AI is, and how to use it smart, safe and kind. Zara, Sami and Bit the helper robot find the answer over a cup of cocoa at the Entropy Café.</p>
       <ul class="ticks"><li>How AI learns from examples, and why it can be wrong</li><li>Why some information stays private</li><li>A Parents’ Corner and a mini glossary</li></ul>
       <p><a class="btn primary" href="${BOOK}">See it on Amazon</a></p>
-      <p class="soon"><strong>Coming next:</strong> 365 Cups of Curiosity, a year of science questions for grown-ups.</p>
+    </div>
+  </div>
+  <div class="book reveal">
+    <a class="book-cover" href="${BOOK2}"><img src="img/book-365-cups.jpg" alt="Cover of 365 Cups of Curiosity" width="640" loading="lazy"></a>
+    <div>
+      <p class="card-meta">For grown-ups · Kindle and paperback</p>
+      <h3>365 Cups of Curiosity</h3>
+      <p>One surprising science question for every day of the year. Each page answers a real question in about 300 clear words, with a field-notebook sketch and a small “Try this” or “Look for this” to end on. The questions follow the calendar: meteor showers on the nights they peak, leaves turning in October.</p>
+      <ul class="ticks"><li>365 questions about the sky, weather, nature, your body and brain</li><li>Small experiments with things you already have</li><li>Sources checked for every answer</li></ul>
+      <p><a class="btn primary" href="${BOOK2}">Kindle on Amazon</a> <a class="btn" href="${BOOK2_PAPER}">Paperback</a></p>
+      <p class="soon"><strong>Coming next:</strong> Science Puzzle Café, 60 science puzzles for kids ages 6 to 9.</p>
     </div>
   </div>
 </section>`;

@@ -178,3 +178,4 @@ body:not(.site) h1 { font-size: 2.2rem; } body:not(.site) h2 { font-size: 1.15re
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+.book + .book { margin-top: 28px; }
